@@ -137,6 +137,18 @@ public class EmployeeController {
         return Result.success(employee);
     }
 
+    /**
+     * 修改员工信息
+     * @param employeeDTO
+     * @return
+     */
+    @PutMapping
+    public Result update(@RequestBody EmployeeDTO employeeDTO){
+        log.info("员工信息修改：{}", employeeDTO);
+        employeeService.modify(employeeDTO);
+        return Result.success();
+    }
+
 
 
 

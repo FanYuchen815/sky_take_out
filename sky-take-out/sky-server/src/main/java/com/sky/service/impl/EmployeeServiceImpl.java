@@ -93,6 +93,11 @@ public class EmployeeServiceImpl implements EmployeeService {
 
     }
 
+    /**
+     * 分页查询
+     * @param employeePageQueryDTO
+     * @return
+     */
     @Override
     public PageResult pageQuery(EmployeePageQueryDTO employeePageQueryDTO) {
         int page = employeePageQueryDTO.getPage();
@@ -102,6 +107,15 @@ public class EmployeeServiceImpl implements EmployeeService {
         long total = pageResult.getTotal();
         List<Employee> records = pageResult.getResult();
         return new PageResult(total, records);
+
+    }
+
+    @Override
+    public void startOrStop(Integer status, Long id) {
+        Employee employee = Employee.builder().status(status).id(id).updateUser(BaseContext.getCurrentId())
+                .updateTime(LocalDateTime.now()).build();
+
+        employeeMapper.update(employee);
 
     }
 }

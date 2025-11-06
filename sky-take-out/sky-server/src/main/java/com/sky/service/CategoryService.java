@@ -34,4 +34,9 @@ public interface CategoryService {
      * @return
      */
     Category getById(Long id);
+
+    /**
+     * 修改分类
+     */
+    void update(CategoryDTO categoryDTO);
 }

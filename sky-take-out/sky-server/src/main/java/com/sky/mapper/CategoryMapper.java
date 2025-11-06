@@ -3,6 +3,7 @@ package com.sky.mapper;
 import com.github.pagehelper.Page;
 import com.sky.dto.CategoryPageQueryDTO;
 import com.sky.entity.Category;
+import org.apache.ibatis.annotations.Insert;
 import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Select;
 
@@ -15,6 +16,12 @@ public interface CategoryMapper {
      * @param categoryPageQuery
      * @return
      */
-    @Select("select * from category where type = #{type} and name = #{name} order by create_time desc")
     Page<Category> pageQuery(CategoryPageQueryDTO categoryPageQuery);
+
+    /**
+     * 新增分类
+     * @param category
+     */
+    @Insert("insert into category (type, name, sort, create_time, update_time, create_user, update_user,status) values (#{type}, #{name}, #{sort}, #{createTime}, #{updateTime}, #{createUser}, #{updateUser},#{status})")
+    void insert(Category category);
 }

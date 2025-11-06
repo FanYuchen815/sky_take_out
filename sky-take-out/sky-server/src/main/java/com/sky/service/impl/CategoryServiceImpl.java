@@ -55,6 +55,11 @@ public class CategoryServiceImpl implements CategoryService {
 
     }
 
+    /**
+     * 启用禁用分类
+     * @param status
+     * @param id
+     */
     @Override
     public void startOrStop(Integer status, Long id) {
         Category category = Category.builder()
@@ -64,5 +69,15 @@ public class CategoryServiceImpl implements CategoryService {
                 .updateUser(BaseContext.getCurrentId())
                 .build();
         categoryMapper.update(category);
+    }
+
+    /**
+     * 根据id查询分类
+     * @param id
+     * @return
+     */
+    @Override
+    public Category getById(Long id) {
+        return categoryMapper.getById(id);
     }
 }

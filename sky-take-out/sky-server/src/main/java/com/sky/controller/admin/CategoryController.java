@@ -4,6 +4,7 @@ package com.sky.controller.admin;
 import com.sky.dto.CategoryDTO;
 import com.sky.dto.CategoryPageQueryDTO;
 import com.sky.dto.PasswordEditDTO;
+import com.sky.entity.Category;
 import com.sky.result.PageResult;
 import com.sky.result.Result;
 import com.sky.service.impl.CategoryServiceImpl;
@@ -57,6 +58,18 @@ public class CategoryController {
         log.info("启用或禁用分类：{}",id);
         categoryService.startOrStop(status,id);
         return Result.success();
+    }
+
+    /**
+     * 根据id查询分类
+     * @param id
+     * @return
+     */
+    @GetMapping("/list")
+    public Result<Category> getById(Long id){
+        log.info("根据id查询分类：{}",id);
+        Category category = categoryService.getById(id);
+        return Result.success(category);
     }
 
 }

@@ -46,4 +46,17 @@ public class CategoryController {
         return Result.success();
     }
 
+    /**
+     * 启用禁用分类
+     * @param status
+     * @param id
+     * @return
+     */
+    @PostMapping("/status/{status}")
+    public Result startOrStop(@PathVariable Integer status,Long id){
+        log.info("启用或禁用分类：{}",id);
+        categoryService.startOrStop(status,id);
+        return Result.success();
+    }
+
 }

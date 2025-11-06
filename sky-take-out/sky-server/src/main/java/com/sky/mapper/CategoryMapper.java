@@ -5,7 +5,6 @@ import com.sky.dto.CategoryPageQueryDTO;
 import com.sky.entity.Category;
 import org.apache.ibatis.annotations.Insert;
 import org.apache.ibatis.annotations.Mapper;
-import org.apache.ibatis.annotations.Select;
 
 
 @Mapper
@@ -24,4 +23,9 @@ public interface CategoryMapper {
      */
     @Insert("insert into category (type, name, sort, create_time, update_time, create_user, update_user,status) values (#{type}, #{name}, #{sort}, #{createTime}, #{updateTime}, #{createUser}, #{updateUser},#{status})")
     void insert(Category category);
+
+    /**
+     * 修改分类
+     */
+    void update(Category category);
 }

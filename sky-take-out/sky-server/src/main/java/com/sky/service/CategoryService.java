@@ -39,4 +39,9 @@ public interface CategoryService {
      * 修改分类
      */
     void update(CategoryDTO categoryDTO);
+
+    /**
+     * 删除分类
+     */
+    void delete(Long id);
 }

@@ -1,10 +1,20 @@
 package com.sky.mapper;
 
+import com.github.pagehelper.Page;
+import com.sky.dto.CategoryPageQueryDTO;
+import com.sky.entity.Category;
 import org.apache.ibatis.annotations.Mapper;
+import org.apache.ibatis.annotations.Select;
 
 
 @Mapper
 public interface CategoryMapper {
 
-
+    /**
+     * 分类分页查询
+     * @param categoryPageQuery
+     * @return
+     */
+    @Select("select * from category where type = #{type} and name = #{name} order by create_time desc")
+    Page<Category> pageQuery(CategoryPageQueryDTO categoryPageQuery);
 }

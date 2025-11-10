@@ -3,4 +3,20 @@
         "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
 <mapper namespace="com.sky.mapper.DishMapper">
 
+    <select id="pageQuery" resultType="com.sky.vo.DishVO">
+            select dish.*,c.name as categoryName from sky_take_out.dish left join sky_take_out.category c on c.id = dish.category_id
+            <where>
+            <if test="name != null and name != ''">
+                and dish.name like concat('%',#{name},'%')
+            </if>
+
+            <if test="categoryId != null">
+                and category_id = #{categoryId}
+            </if>
+            <if test="status != null">
+                and dish.status = #{status}
+            </if>
+            </where>
+            order by dish.update_time desc
+    </select>
 </mapper>

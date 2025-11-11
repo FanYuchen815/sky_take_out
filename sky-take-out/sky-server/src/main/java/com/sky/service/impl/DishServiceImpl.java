@@ -73,6 +73,18 @@ public class DishServiceImpl implements DishService {
             dishFlavorMapper.addFlavors(flavors);
         }
 
+    }
+
+    /**
+     * 批量删除菜品
+     * @param ids
+     */
+    @Override
+    public void delete(String ids) {
+        String[] id_list = ids.split(",");
+        for(String id : id_list){
+            dishMapper.delete(Long.valueOf(id));
+        }
 
 
     }

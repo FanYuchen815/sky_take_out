@@ -45,6 +45,18 @@ public class DishController {
         return Result.success();
     }
 
+    /**
+     * 批量删除菜品
+     * @param ids
+     * @return
+     */
+    @DeleteMapping()
+    public Result delete(String ids){
+        log.info("删除菜品：{}",ids);
+        dishService.delete(ids);
+        return Result.success();
+    }
+
 
 
 

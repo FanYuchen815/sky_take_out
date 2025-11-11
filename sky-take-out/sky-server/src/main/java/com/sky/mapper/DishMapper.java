@@ -36,4 +36,11 @@ public interface DishMapper {
      */
     @AutoFill(value = OperationType.INSERT)
     void addDish(Dish dish);
+
+    /**
+     * 根据id删除菜品
+     * @param aLong
+     */
+    @Insert("delete from dish where id=#{id}")
+    void delete(Long aLong);
 }

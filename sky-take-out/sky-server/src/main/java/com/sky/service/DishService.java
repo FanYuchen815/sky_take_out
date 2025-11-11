@@ -18,4 +18,10 @@ public interface DishService {
      * @param dishDTO
      */
     void add(DishDTO dishDTO);
+
+    /**
+     * 批量删除菜品
+     * @param ids
+     */
+    void delete(String ids);
 }

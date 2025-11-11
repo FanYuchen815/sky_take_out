@@ -5,6 +5,8 @@ import com.sky.entity.Employee;
 import com.sky.result.PageResult;
 import com.sky.vo.DishVO;
 
+import java.util.List;
+
 public interface DishService {
 
     /**
@@ -38,4 +40,11 @@ public interface DishService {
      * @param dishDTO
      */
     void update(DishDTO dishDTO);
+
+    /**
+     * 根据分类id查询菜品
+     * @param categoryId
+     * @return
+     */
+    List<DishVO> getDishByCategoryId(Long categoryId);
 }

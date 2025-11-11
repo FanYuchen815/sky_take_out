@@ -37,7 +37,7 @@ public class DishServiceImpl implements DishService {
     private SetmealDishMapper setmealDishMapper;
 
     /**
-     * 菜品查询
+     * 菜品分页查询
      * @param dishPageQueryDTO
      * @return
      */
@@ -129,6 +129,10 @@ public class DishServiceImpl implements DishService {
         return dishVO;
     }
 
+    /**
+     * 修改菜品
+     * @param dishDTO
+     */
     @Override
     public void update(DishDTO dishDTO) {
         Dish dish = new Dish();
@@ -150,7 +154,19 @@ public class DishServiceImpl implements DishService {
             dishFlavorMapper.addFlavors(flavors);
         }
 
+    }
 
+    @Override
+    public List<DishVO> getDishByCategoryId(Long categoryId) {
+
+        List<DishVO> dishVOList = dishMapper.getDishByCategoryId(categoryId);
+        for (DishVO dishVO : dishVOList) {
+            Long dishId = dishVO.getId();
+            List<DishFlavor> flavors = dishFlavorMapper.getByDishId(dishId);
+            dishVO.setFlavors(flavors);
+        }
+
+        return dishVOList;
 
     }
 }

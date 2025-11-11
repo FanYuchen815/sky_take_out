@@ -11,6 +11,8 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
+
 /**
  * 菜品管理
  */
@@ -80,6 +82,18 @@ public class DishController {
         log.info("修改菜品：{}",dishDTO);
         dishService.update(dishDTO);
         return Result.success();
+    }
+
+    /**
+     * 根据分类id查询菜品
+     * @param categoryId
+     * @return
+     */
+    @GetMapping("/list")
+    public Result getByCategoryId(Long categoryId){
+        log.info("查询菜品：{}",categoryId);
+        List<DishVO> dishVOList = dishService.getDishByCategoryId(categoryId);
+        return Result.success(dishVOList);
     }
 
 

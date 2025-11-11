@@ -123,6 +123,9 @@ public class DishServiceImpl implements DishService {
     @Override
     public DishVO getById(Long id) {
         DishVO dishVO = dishMapper.getById(id);
+
+        List<DishFlavor> flavors = dishFlavorMapper.getByDishId(id);
+        dishVO.setFlavors(flavors);
         return dishVO;
     }
 }

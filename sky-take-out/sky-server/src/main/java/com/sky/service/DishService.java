@@ -3,6 +3,7 @@ package com.sky.service;
 import com.sky.dto.*;
 import com.sky.entity.Employee;
 import com.sky.result.PageResult;
+import com.sky.vo.DishVO;
 
 public interface DishService {
 
@@ -24,4 +25,11 @@ public interface DishService {
      * @param ids
      */
     void delete(String ids);
+
+    /**
+     * 根据id查询菜品
+     * @param id
+     * @return
+     */
+    DishVO getById(Long id);
 }

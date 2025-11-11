@@ -83,9 +83,28 @@ public class DishServiceImpl implements DishService {
     public void delete(String ids) {
         String[] id_list = ids.split(",");
         for(String id : id_list){
+            //新增不能被删除的情况判断
+
+            //1、如果菜品起售，不能删除
+
+
+            //2、如果菜品被套餐关联，不能删除
+
+
             dishMapper.delete(Long.valueOf(id));
         }
 
 
+    }
+
+    /**
+     * 根据id查询菜品数据
+     * @param id
+     * @return
+     */
+    @Override
+    public DishVO getById(Long id) {
+        DishVO dishVO = dishMapper.getById(id);
+        return dishVO;
     }
 }

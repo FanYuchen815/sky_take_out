@@ -43,4 +43,12 @@ public interface DishMapper {
      */
     @Insert("delete from dish where id=#{id}")
     void delete(Long aLong);
+
+    /**
+     * 根据id查询菜品数据
+     * @param id
+     * @return
+     */
+    @Select("select * from dish where id=#{id}")
+    DishVO getById(Long id);
 }

@@ -17,6 +17,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
+import java.util.List;
 
 import static com.sky.constant.MessageConstant.*;
 
@@ -136,5 +137,15 @@ public class CategoryServiceImpl implements CategoryService {
 
 
 
+    }
+
+    /**
+     * 根据类型查询分类
+     * @param type
+     * @return
+     */
+    @Override
+    public List<Category> getCategoryByType(Integer type) {
+        return categoryMapper.list(type);
     }
 }

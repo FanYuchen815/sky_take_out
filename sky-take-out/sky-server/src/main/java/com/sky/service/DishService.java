@@ -12,4 +12,10 @@ public interface DishService {
      * @return
      */
     PageResult pageQuery(DishPageQueryDTO dishPageQueryDTO);
+
+    /**
+     * 新增菜品
+     * @param dishDTO
+     */
+    void add(DishDTO dishDTO);
 }

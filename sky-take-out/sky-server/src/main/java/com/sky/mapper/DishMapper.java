@@ -2,11 +2,15 @@ package com.sky.mapper;
 
 
 import com.github.pagehelper.Page;
+import com.sky.annotation.AutoFill;
 import com.sky.dto.DishPageQueryDTO;
 import com.sky.entity.Dish;
+import com.sky.enumeration.OperationType;
 import com.sky.vo.DishVO;
+import org.apache.ibatis.annotations.Insert;
 import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Select;
+import org.aspectj.lang.annotation.Pointcut;
 
 @Mapper
 public interface DishMapper {
@@ -25,4 +29,12 @@ public interface DishMapper {
      * @return
      */
     Page<DishVO> pageQuery(DishPageQueryDTO dishPageQueryDTO);
+
+    /**
+     * 添加菜品基本数据（除了口味数据）
+     * @param dish
+     */
+    @AutoFill(value = OperationType.INSERT)
+
+    void addDish(Dish dish);
 }

@@ -12,6 +12,8 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
+
 /**
  * 分类管理
  */
@@ -60,17 +62,17 @@ public class CategoryController {
         return Result.success();
     }
 
-    /**
-     * 根据id查询分类
-     * @param id
-     * @return
-     */
-    @GetMapping("/list")
-    public Result<Category> getById(Long id){
-        log.info("根据id查询分类：{}",id);
-        Category category = categoryService.getById(id);
-        return Result.success(category);
-    }
+//    /**
+//     * 根据id查询分类
+//     * @param id
+//     * @return
+//     */
+//    @GetMapping("/list")
+//    public Result<Category> getById(Long id){
+//        log.info("根据id查询分类：{}",id);
+//        Category category = categoryService.getById(id);
+//        return Result.success(category);
+//    }
 
     /**
      * 修改分类
@@ -94,5 +96,22 @@ public class CategoryController {
         categoryService.delete(id);
         return Result.success();
     }
+
+
+    /**
+     * 根据类型查询分类
+     * @param type
+     * @return
+     */
+    @GetMapping("/list")
+    public Result getCategoryByType(Integer type){
+        log.info("根据类型查询分类");
+        List<Category> list = categoryService.getCategoryByType(type);
+        return Result.success(list);
+
+    }
+
+
+
 
 }

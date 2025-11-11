@@ -26,13 +26,15 @@
 
     <select id="pageQuery" resultType="com.sky.entity.Category">
             select * from category
-            where
+            <where>
             <if test="type != null">
                 type = #{type}
             </if>
             <if test="name != null and name != ''">
                 and name like concat('%', #{name}, '%')
             </if>
+            </where>
+
             order by sort desc, create_time desc
     </select>
 </mapper>

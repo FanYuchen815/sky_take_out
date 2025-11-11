@@ -1,6 +1,7 @@
 package com.sky.controller.admin;
 
 
+import com.sky.dto.DishDTO;
 import com.sky.dto.DishPageQueryDTO;
 import com.sky.result.PageResult;
 import com.sky.result.Result;
@@ -30,6 +31,13 @@ public class DishController {
         log.info("分页查询：{}",dishPageQueryDTO);
         PageResult pageResult = dishService.pageQuery(dishPageQueryDTO);
         return Result.success(pageResult);
+    }
+
+    @PostMapping
+    public Result add(@RequestBody DishDTO dishDTO){
+        log.info("添加菜品：{}",dishDTO);
+        dishService.add(dishDTO);
+        return Result.success();
     }
 
 

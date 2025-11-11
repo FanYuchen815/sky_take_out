@@ -6,6 +6,8 @@ import com.sky.dto.CategoryPageQueryDTO;
 import com.sky.entity.Category;
 import com.sky.result.PageResult;
 
+import java.util.List;
+
 public interface CategoryService {
 
     /**
@@ -44,4 +46,9 @@ public interface CategoryService {
      * 删除分类
      */
     void delete(Long id);
+
+    /**
+     * 根据类型查询分类
+     */
+    List<Category> getCategoryByType(Integer type);
 }

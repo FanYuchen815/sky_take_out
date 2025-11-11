@@ -55,26 +55,23 @@ public class DishServiceImpl implements DishService {
     @Override
     public void add(DishDTO dishDTO) {
         Dish dish = new Dish();
+
         BeanUtils.copyProperties(dishDTO,dish);
 
-        //向菜品表插入数据
+        //插入菜品数据
         dishMapper.addDish(dish);
 
-        //向口味表插入数据
-
-        //获取当前菜品的id
-        Long dishId = dish.getId();
-        if (dishDTO.getFlavors() != null && !dishDTO.getFlavors().isEmpty()) {
-            List<DishFlavor> flavors = dishDTO.getFlavors();
-
-            for (DishFlavor flavor : flavors) {
+        //插入口味数据
+        List<DishFlavor> flavors = dishDTO.getFlavors();
+        //给每个口味设置菜品id
+        if (flavors != null && !flavors.isEmpty()){
+            Long dishId = dish.getId();
+            for(DishFlavor flavor : flavors){
                 flavor.setDishId(dishId);
             }
 
             dishFlavorMapper.addFlavors(flavors);
         }
-
-
 
 
 

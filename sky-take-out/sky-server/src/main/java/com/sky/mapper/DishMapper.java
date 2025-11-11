@@ -35,6 +35,5 @@ public interface DishMapper {
      * @param dish
      */
     @AutoFill(value = OperationType.INSERT)
-
     void addDish(Dish dish);
 }

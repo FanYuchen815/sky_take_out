@@ -33,6 +33,11 @@ public class DishController {
         return Result.success(pageResult);
     }
 
+    /**
+     * 添加菜品
+     * @param dishDTO
+     * @return
+     */
     @PostMapping
     public Result add(@RequestBody DishDTO dishDTO){
         log.info("添加菜品：{}",dishDTO);

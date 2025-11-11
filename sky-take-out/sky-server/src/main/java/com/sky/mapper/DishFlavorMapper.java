@@ -18,4 +18,11 @@ public interface DishFlavorMapper {
      * @param flavors
      */
     void addFlavors(List<DishFlavor> flavors);
+
+    /**
+     * 根据菜品id删除对应的口味数据
+     * @param dishId
+     * @return
+     */
+    void deleteByDishId(Long dishId);
 }

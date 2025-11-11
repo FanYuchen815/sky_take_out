@@ -3,12 +3,14 @@ package com.sky.service.impl;
 
 import com.github.pagehelper.Page;
 import com.github.pagehelper.PageHelper;
+import com.sky.constant.MessageConstant;
 import com.sky.dto.DishDTO;
 import com.sky.dto.DishPageQueryDTO;
 import com.sky.entity.Dish;
 import com.sky.entity.DishFlavor;
 import com.sky.mapper.DishFlavorMapper;
 import com.sky.mapper.DishMapper;
+import com.sky.mapper.SetmealDishMapper;
 import com.sky.result.PageResult;
 import com.sky.service.DishService;
 
@@ -30,6 +32,9 @@ public class DishServiceImpl implements DishService {
 
     @Autowired
     private DishFlavorMapper dishFlavorMapper;
+
+    @Autowired
+    private SetmealDishMapper setmealDishMapper;
 
     /**
      * 菜品查询
@@ -84,14 +89,27 @@ public class DishServiceImpl implements DishService {
         String[] id_list = ids.split(",");
         for(String id : id_list){
             //新增不能被删除的情况判断
+            Long id_long = Long.valueOf(id);
 
             //1、如果菜品起售，不能删除
-
+            DishVO cur_dish = dishMapper.getById(id_long);
+            if (cur_dish.getStatus() == 1){
+                throw new RuntimeException(MessageConstant.DISH_ON_SALE);
+            }
 
             //2、如果菜品被套餐关联，不能删除
+            int cnt_setmeal = setmealDishMapper.countSetmealsByDishId(id_long);
+            if (cnt_setmeal > 0) {
+                // 存在套餐，不能删除
+                throw new RuntimeException(MessageConstant.DISH_BE_RELATED_BY_SETMEAL);
+            }
 
+            //删除对应的菜品数据（dish表里的数据）
+            dishMapper.delete(id_long);
 
-            dishMapper.delete(Long.valueOf(id));
+            //删除对应的口味数据（dish_flavor表里的数据）
+            dishFlavorMapper.deleteByDishId(id_long);
+
         }
 
 

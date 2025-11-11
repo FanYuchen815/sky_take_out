@@ -169,4 +169,14 @@ public class DishServiceImpl implements DishService {
         return dishVOList;
 
     }
+
+    @Override
+    public void startOrStop(Integer status, Long id) {
+        DishVO dishVO = dishMapper.getById(id);
+        Dish dish = new Dish();
+        BeanUtils.copyProperties(dishVO,dish);
+        dish.setStatus(status);
+        dishMapper.update(dish);
+
+    }
 }

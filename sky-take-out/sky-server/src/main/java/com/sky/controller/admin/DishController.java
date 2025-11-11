@@ -96,6 +96,19 @@ public class DishController {
         return Result.success(dishVOList);
     }
 
+    /**
+     * 启售停售
+     * @param id
+     * @param status
+     * @return
+     */
+    @PostMapping("/status/{status}")
+    public Result startOrStop(Long id, @PathVariable Integer status){
+        log.info("{}菜品：{}",status == 1 ? "启售" : "停售",id);
+        dishService.startOrStop(status,id);
+        return Result.success();
+    }
+
 
 
 

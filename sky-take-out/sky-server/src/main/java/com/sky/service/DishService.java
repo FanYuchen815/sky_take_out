@@ -47,4 +47,11 @@ public interface DishService {
      * @return
      */
     List<DishVO> getDishByCategoryId(Long categoryId);
+
+    /**
+     * 启售停售
+     * @param status
+     * @param id
+     */
+    void startOrStop(Integer status, Long id);
 }

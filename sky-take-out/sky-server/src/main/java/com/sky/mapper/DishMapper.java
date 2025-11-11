@@ -51,4 +51,11 @@ public interface DishMapper {
      */
     @Select("select * from dish where id=#{id}")
     DishVO getById(Long id);
+
+    /**
+     * 修改菜品基本数据
+     * @param dish
+     */
+    @AutoFill(value = OperationType.UPDATE)
+    void update(Dish dish);
 }

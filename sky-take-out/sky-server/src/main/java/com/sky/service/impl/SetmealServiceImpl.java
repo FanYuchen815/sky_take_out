@@ -67,7 +67,39 @@ public class SetmealServiceImpl implements SetmealService {
 
         }
 
+    }
 
+    /**
+     * 启用禁用套餐
+     * @param status
+     * @param id
+     */
+    //todo
+    @Override
+    public void startOrStop(Integer status, Long id) {
+        // 根据id查询套餐
+        SetmealVO setmealVO = setmealMapper.getSetmealById(id);
+        Setmeal setmeal = new Setmeal();
+        BeanUtils.copyProperties(setmealVO, setmeal);
+        setmeal.setStatus(status);
+        setmealMapper.update(setmeal);
 
+    }
+
+    /**
+     * 根据套餐id查询套餐数据
+     * @param id
+     * @return
+     */
+    @Override
+    public SetmealVO getSetmealById(Long id) {
+        // 查询套餐基本数据
+        SetmealVO setmealVO = setmealMapper.getSetmealById(id);
+
+        // 查询套餐中包含的菜品数据
+        List<SetmealDish> setmealDishes = setmealDishMapper.getDishesBySetmealId(id);
+        setmealVO.setSetmealDishes(setmealDishes);
+
+        return setmealVO;
     }
 }

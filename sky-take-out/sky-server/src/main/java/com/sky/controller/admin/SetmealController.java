@@ -7,6 +7,8 @@ import com.sky.entity.Setmeal;
 import com.sky.result.PageResult;
 import com.sky.result.Result;
 import com.sky.service.SetmealService;
+import com.sky.vo.SetmealVO;
+import io.swagger.v3.oas.models.security.SecurityScheme;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
@@ -47,6 +49,30 @@ public class SetmealController {
         setmealService.addSetmeal(setmealDTO);
         return Result.success();
 
+    }
+
+    /**
+     * 启用禁用套餐
+     * @param status
+     * @return
+     */
+    @PostMapping("/status/{status}")
+    public Result startOrStop(Long id,@PathVariable Integer status) {
+        log.info("启用禁用套餐：{}",id);
+        setmealService.startOrStop(status,id);
+        return Result.success();
+    }
+
+    /**
+     * 根据id查询套餐
+     * @param id
+     * @return
+     */
+    @GetMapping("/{id}")
+    public Result getSetmealById(@PathVariable Long id) {
+        log.info("查询套餐：{}",id);
+        SetmealVO setmealVO = setmealService.getSetmealById(id);
+        return Result.success(setmealVO);
     }
 
 

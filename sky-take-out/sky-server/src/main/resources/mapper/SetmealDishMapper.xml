@@ -6,6 +6,9 @@
         insert into setmeal_dish (setmeal_id, dish_id, name, price, copies)
         values (#{setmealId}, #{dishId}, #{name}, #{price}, #{copies})
     </insert>
+    <delete id="delete">
+        delete from setmeal_dish where setmeal_id = #{id}
+    </delete>
 
     <select id="countSetmealsByDishId" resultType="java.lang.Integer">
         select count(1) from setmeal_dish where dish_id = #{dishId}

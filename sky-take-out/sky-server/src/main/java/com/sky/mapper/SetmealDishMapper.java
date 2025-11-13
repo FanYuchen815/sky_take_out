@@ -36,4 +36,10 @@ public interface SetmealDishMapper {
      * @return
      */
     List<SetmealDish> getDishesBySetmealId(Long id);
+
+    /**
+     * 删除套餐关联的菜品信息
+     * @param id
+     */
+    void delete(String id);
 }

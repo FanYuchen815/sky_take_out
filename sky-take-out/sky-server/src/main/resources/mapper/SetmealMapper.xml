@@ -39,6 +39,9 @@
         </set>
         where id = #{id}
     </update>
+    <delete id="delete">
+        delete from setmeal where id = #{id}
+    </delete>
 
     <select id="pageQuery" resultType="com.sky.vo.SetmealVO">
         select setmeal.*,c.name as categoryName from setmeal left join category c on setmeal.category_id = c.id

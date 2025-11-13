@@ -3,6 +3,7 @@ package com.sky.service.impl;
 
 import com.github.pagehelper.Page;
 import com.github.pagehelper.PageHelper;
+import com.sky.constant.MessageConstant;
 import com.sky.dto.DishDTO;
 import com.sky.dto.SetmealDTO;
 import com.sky.dto.SetmealPageQueryDTO;
@@ -111,6 +112,29 @@ public class SetmealServiceImpl implements SetmealService {
         Setmeal setmeal = new Setmeal();
         BeanUtils.copyProperties(setmealDTO, setmeal);
         setmealMapper.update(setmeal);
+
+
+    }
+
+    /**
+     * 批量删除套餐
+     * @param ids
+     */
+    @Override
+    public void delete(String ids) {
+        String[] id_list = ids.split(",");
+        for (String id : id_list) {
+            Long id_long = Long.valueOf(id);
+            Setmeal setmeal = setmealMapper.getSetmealById(id_long);
+            // 判断套餐是否起售
+            if(setmeal.getStatus() == 1){
+                throw new RuntimeException(MessageConstant.SETMEAL_ON_SALE);
+            }
+            setmealMapper.delete(id_long);
+            setmealDishMapper.delete(id);
+
+        }
+
 
 
     }

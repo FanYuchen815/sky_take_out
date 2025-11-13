@@ -47,4 +47,10 @@ public interface SetmealMapper {
      */
     @AutoFill(OperationType.UPDATE)
     void update(Setmeal setmeal);
+
+    /**
+     * 删除套餐
+     * @param id
+     */
+    void delete(Long id);
 }

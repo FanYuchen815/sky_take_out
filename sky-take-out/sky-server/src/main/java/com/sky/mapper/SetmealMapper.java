@@ -39,7 +39,7 @@ public interface SetmealMapper {
      * @param id
      * @return
      */
-    SetmealVO getSetmealById(Long id);
+    Setmeal getSetmealById(Long id);
 
     /**
      * 修改套餐基本信息

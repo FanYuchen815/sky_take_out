@@ -74,13 +74,10 @@ public class SetmealServiceImpl implements SetmealService {
      * @param status
      * @param id
      */
-    //todo
     @Override
     public void startOrStop(Integer status, Long id) {
         // 根据id查询套餐
-        SetmealVO setmealVO = setmealMapper.getSetmealById(id);
-        Setmeal setmeal = new Setmeal();
-        BeanUtils.copyProperties(setmealVO, setmeal);
+        Setmeal setmeal = setmealMapper.getSetmealById(id);
         setmeal.setStatus(status);
         setmealMapper.update(setmeal);
 
@@ -94,12 +91,27 @@ public class SetmealServiceImpl implements SetmealService {
     @Override
     public SetmealVO getSetmealById(Long id) {
         // 查询套餐基本数据
-        SetmealVO setmealVO = setmealMapper.getSetmealById(id);
+        Setmeal setmeal = setmealMapper.getSetmealById(id);
+        SetmealVO setmealVO = new SetmealVO();
+        BeanUtils.copyProperties(setmeal, setmealVO);
 
         // 查询套餐中包含的菜品数据
         List<SetmealDish> setmealDishes = setmealDishMapper.getDishesBySetmealId(id);
         setmealVO.setSetmealDishes(setmealDishes);
 
         return setmealVO;
+    }
+
+    /**
+     * 修改套餐
+     * @param setmealDTO
+     */
+    @Override
+    public void update(SetmealDTO setmealDTO) {
+        Setmeal setmeal = new Setmeal();
+        BeanUtils.copyProperties(setmealDTO, setmeal);
+        setmealMapper.update(setmeal);
+
+
     }
 }

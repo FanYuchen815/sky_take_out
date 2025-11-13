@@ -41,5 +41,5 @@ public interface SetmealDishMapper {
      * 删除套餐关联的菜品信息
      * @param id
      */
-    void delete(String id);
+    void delete(Long id);
 }

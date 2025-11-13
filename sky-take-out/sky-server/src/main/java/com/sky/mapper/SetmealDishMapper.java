@@ -42,4 +42,12 @@ public interface SetmealDishMapper {
      * @param id
      */
     void delete(Long id);
+
+    /**
+     * 根据菜品id查询套餐信息
+     * @param id
+     * @return
+     */
+    @Select("select * from setmeal_dish where dish_id = #{dishId}")
+    List<SetmealDish> getSetmealsByDishId(Long id);
 }

@@ -4,13 +4,17 @@ package com.sky.service.impl;
 import com.github.pagehelper.Page;
 import com.github.pagehelper.PageHelper;
 import com.sky.constant.MessageConstant;
+import com.sky.constant.StatusConstant;
 import com.sky.dto.DishDTO;
 import com.sky.dto.DishPageQueryDTO;
 import com.sky.entity.Dish;
 import com.sky.entity.DishFlavor;
+import com.sky.entity.Setmeal;
+import com.sky.entity.SetmealDish;
 import com.sky.mapper.DishFlavorMapper;
 import com.sky.mapper.DishMapper;
 import com.sky.mapper.SetmealDishMapper;
+import com.sky.mapper.SetmealMapper;
 import com.sky.result.PageResult;
 import com.sky.service.DishService;
 
@@ -35,6 +39,9 @@ public class DishServiceImpl implements DishService {
 
     @Autowired
     private SetmealDishMapper setmealDishMapper;
+
+    @Autowired
+    private SetmealMapper setmealMapper;
 
     /**
      * 菜品分页查询
@@ -170,11 +177,30 @@ public class DishServiceImpl implements DishService {
 
     }
 
+    /**
+     * 启售停售
+     * @param status
+     * @param id
+     */
     @Override
     public void startOrStop(Integer status, Long id) {
         DishVO dishVO = dishMapper.getById(id);
         Dish dish = new Dish();
         BeanUtils.copyProperties(dishVO,dish);
+        // 菜品停售，那么它关联的套餐也要停售
+        if (status == StatusConstant.DISABLE){
+             List<SetmealDish> setmealDishes= setmealDishMapper.getSetmealsByDishId(id);
+             if (setmealDishes != null && !setmealDishes.isEmpty()){
+                 for (SetmealDish setmealDish : setmealDishes) {
+                     Long setmealId = setmealDish.getSetmealId();
+                     Setmeal setmeal = setmealMapper.getSetmealById(setmealId);
+                     setmeal.setStatus(status);
+                     setmealMapper.update(setmeal);
+                 }
+             }
+        }
+
+
         dish.setStatus(status);
         dishMapper.update(dish);
 

@@ -4,15 +4,18 @@ package com.sky.service.impl;
 import com.github.pagehelper.Page;
 import com.github.pagehelper.PageHelper;
 import com.sky.constant.MessageConstant;
+import com.sky.constant.StatusConstant;
 import com.sky.dto.DishDTO;
 import com.sky.dto.SetmealDTO;
 import com.sky.dto.SetmealPageQueryDTO;
 import com.sky.entity.Setmeal;
 import com.sky.entity.SetmealDish;
+import com.sky.mapper.DishMapper;
 import com.sky.mapper.SetmealDishMapper;
 import com.sky.mapper.SetmealMapper;
 import com.sky.result.PageResult;
 import com.sky.service.SetmealService;
+import com.sky.vo.DishVO;
 import com.sky.vo.SetmealVO;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.BeanUtils;
@@ -32,6 +35,9 @@ public class SetmealServiceImpl implements SetmealService {
 
     @Autowired
     private SetmealDishMapper setmealDishMapper;
+
+    @Autowired
+    private DishMapper dishMapper;
 
     /**
      * 套餐分页查询
@@ -79,6 +85,18 @@ public class SetmealServiceImpl implements SetmealService {
     public void startOrStop(Integer status, Long id) {
         // 根据id查询套餐
         Setmeal setmeal = setmealMapper.getSetmealById(id);
+        // 如果套餐中含有禁售的菜品，则不能起售
+        if (status == StatusConstant.ENABLE) {
+            List<SetmealDish> dishesInSetmeal = setmealDishMapper.getDishesBySetmealId(id);
+            for (SetmealDish setmealDish : dishesInSetmeal) {
+                Long dishId = setmealDish.getDishId();
+                DishVO dishVO = dishMapper.getById(dishId);
+                if(dishVO.getStatus() == 0){
+                    throw new RuntimeException(MessageConstant.SETMEAL_ENABLE_FAILED);
+                }
+
+            }
+        }
         setmeal.setStatus(status);
         setmealMapper.update(setmeal);
 

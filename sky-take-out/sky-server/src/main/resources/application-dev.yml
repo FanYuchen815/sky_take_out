@@ -11,4 +11,9 @@ sky:
     access-key-secret: s518B5KbftkJzSNcjMBaWyXqqUKFaD
     endpoint: oss-cn-beijing.aliyuncs.com
     bucket-name: tlias-test-test
+  redis:
+      host: localhost
+      port: 6379
+      database: 5
+
 

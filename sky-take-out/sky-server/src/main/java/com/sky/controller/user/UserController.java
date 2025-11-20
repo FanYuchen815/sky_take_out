@@ -6,6 +6,7 @@ import com.sky.constant.JwtClaimsConstant;
 import com.sky.dto.UserLoginDTO;
 import com.sky.entity.User;
 import com.sky.properties.JwtProperties;
+import com.sky.result.Result;
 import com.sky.service.UserService;
 import com.sky.utils.JwtUtil;
 import com.sky.vo.UserLoginVO;
@@ -22,7 +23,7 @@ import java.util.HashMap;
 /**
  * C端-用户管理
  */
-@RestController
+@RestController("ShopUserController")
 @RequestMapping("/user/user")
 @Slf4j
 public class UserController {
@@ -39,7 +40,7 @@ public class UserController {
      * @return
      */
     @PostMapping("/login")
-    public UserLoginVO login(@RequestBody UserLoginDTO userLoginDTO){
+    public Result<UserLoginVO> login(@RequestBody UserLoginDTO userLoginDTO){
         log.info("用户登录：{}", userLoginDTO);
         User user = userService.login(userLoginDTO);
 
@@ -55,7 +56,7 @@ public class UserController {
                 .build();
 
 
-        return userLoginVO;
+        return Result.success(userLoginVO);
     }
 
 

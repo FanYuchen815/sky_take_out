@@ -11,10 +11,10 @@ import org.springframework.web.bind.annotation.*;
 /**
  * C端-营业管理
  */
-@RestController
+@RestController("UserShopController")
 @RequestMapping("/user/shop")
 @Slf4j
-public class UserShopController {
+public class ShopController {
     @Autowired
     private RedisTemplate redisTemplate;
 

@@ -23,6 +23,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.web.bind.annotation.RequestBody;
 
+import java.util.ArrayList;
 import java.util.List;
 
 
@@ -165,7 +166,26 @@ public class SetmealServiceImpl implements SetmealService {
             setmealDishMapper.delete(id_long);
 
         }
+    }
 
+    /**
+     * 根据分类id查询套餐
+     * @param categoryId
+     * @return
+     */
+    @Override
+    public List<SetmealVO> getSetmealByCategoryId(Integer categoryId) {
+        List<SetmealVO> setmealVOList = new ArrayList<>();
+        List<Setmeal> setmealList = setmealMapper.getSetmealByCategoryId(categoryId);
+        BeanUtils.copyProperties(setmealList, setmealVOList);
+        for (Setmeal setmeal : setmealList) {
+            SetmealVO setmealVO = new SetmealVO();
+            BeanUtils.copyProperties(setmeal, setmealVO);
+            List<SetmealDish> setmealDishes = setmealDishMapper.getSetmealsByDishId(setmeal.getId());
+            setmealVO.setSetmealDishes(setmealDishes);
+            setmealVOList.add(setmealVO);
+        }
+        return setmealVOList;
 
 
     }

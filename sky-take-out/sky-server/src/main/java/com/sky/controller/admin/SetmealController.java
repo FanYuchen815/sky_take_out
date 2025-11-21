@@ -80,7 +80,6 @@ public class SetmealController {
      * @param setmealDTO
      * @return
      */
-    // todo
     @PutMapping
     public Result update(@RequestBody SetmealDTO setmealDTO) {
         log.info("修改套餐：{}",setmealDTO);

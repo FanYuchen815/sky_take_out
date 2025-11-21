@@ -69,5 +69,10 @@
         </if>
         and status = 1
     </select>
+    <select id="getDishItemsBySetmealId" resultType="com.sky.vo.DishItemVO">
+        select d.image,d.description,d.name,sd.copies from dish d left join setmeal_dish sd on d.id = sd.dish_id
+        where sd.setmeal_id = #{id}
+
+    </select>
 
 </mapper>

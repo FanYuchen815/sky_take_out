@@ -15,6 +15,7 @@ import com.sky.mapper.SetmealDishMapper;
 import com.sky.mapper.SetmealMapper;
 import com.sky.result.PageResult;
 import com.sky.service.SetmealService;
+import com.sky.vo.DishItemVO;
 import com.sky.vo.DishVO;
 import com.sky.vo.SetmealVO;
 import lombok.extern.slf4j.Slf4j;
@@ -186,6 +187,19 @@ public class SetmealServiceImpl implements SetmealService {
             setmealVOList.add(setmealVO);
         }
         return setmealVOList;
+
+
+    }
+
+    /**
+     * 根据套餐id查询包含的菜品数据
+     * @param id
+     * @return
+     */
+    @Override
+    public List<DishItemVO> getDishItemsBySetmealId(Long id) {
+        return setmealMapper.getDishItemsBySetmealId(id);
+
 
 
     }

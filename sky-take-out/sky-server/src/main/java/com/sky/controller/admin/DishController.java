@@ -9,9 +9,11 @@ import com.sky.service.DishService;
 import com.sky.vo.DishVO;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+import java.util.Set;
 
 /**
  * 菜品管理
@@ -22,6 +24,9 @@ import java.util.List;
 public class DishController {
     @Autowired
     private DishService dishService;
+
+    @Autowired
+    private RedisTemplate redisTemplate;
 
 
     /**
@@ -45,6 +50,10 @@ public class DishController {
     public Result add(@RequestBody DishDTO dishDTO){
         log.info("添加菜品：{}",dishDTO);
         dishService.add(dishDTO);
+        //新增菜品可以只删除对应的分类缓存，不用全部删除
+        Long categoryId = dishDTO.getCategoryId();
+        String pattern = "dish_" + categoryId;
+        cleanCache(pattern);
         return Result.success();
     }
 
@@ -57,6 +66,8 @@ public class DishController {
     public Result delete(String ids){
         log.info("删除菜品：{}",ids);
         dishService.delete(ids);
+
+        cleanCache("dish_*");
         return Result.success();
     }
 
@@ -81,6 +92,8 @@ public class DishController {
     public Result update(@RequestBody DishDTO dishDTO){
         log.info("修改菜品：{}",dishDTO);
         dishService.update(dishDTO);
+
+        cleanCache("dish_*");
         return Result.success();
     }
 
@@ -106,7 +119,18 @@ public class DishController {
     public Result startOrStop(Long id, @PathVariable Integer status){
         log.info("{}菜品：{}",status == 1 ? "启售" : "停售",id);
         dishService.startOrStop(status,id);
+        cleanCache("dish_*");
         return Result.success();
+    }
+
+    /**
+     * 清理缓存
+     * @param pattern
+     */
+    private void cleanCache(String pattern){
+        Set keys = redisTemplate.keys(pattern);
+        redisTemplate.delete(keys);
+
     }
 
 

@@ -11,6 +11,7 @@ import com.sky.vo.SetmealVO;
 import io.swagger.v3.oas.models.security.SecurityScheme;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.cache.annotation.CacheEvict;
 import org.springframework.web.bind.annotation.*;
 
 
@@ -44,6 +45,7 @@ public class SetmealController {
      * @return
      */
     @PostMapping
+    @CacheEvict(value = "setmealCache",key = "#setmealDTO.getCategoryId()")
     public Result addSetmeal(@RequestBody SetmealDTO setmealDTO){
         log.info("添加套餐：{}",setmealDTO);
         setmealService.addSetmeal(setmealDTO);
@@ -56,6 +58,7 @@ public class SetmealController {
      * @param status
      * @return
      */
+    @CacheEvict(value = "setmealCache",allEntries = true)
     @PostMapping("/status/{status}")
     public Result startOrStop(Long id,@PathVariable Integer status) {
         log.info("启用禁用套餐：{}",id);
@@ -81,6 +84,7 @@ public class SetmealController {
      * @return
      */
     @PutMapping
+    @CacheEvict(value = "setmealCache",allEntries = true)
     public Result update(@RequestBody SetmealDTO setmealDTO) {
         log.info("修改套餐：{}",setmealDTO);
         setmealService.update(setmealDTO);
@@ -92,6 +96,7 @@ public class SetmealController {
      * @param ids
      * @return
      */
+    @CacheEvict(value = "setmealCache",allEntries = true)
     @DeleteMapping
     public Result delete(String ids) {
         log.info("删除套餐：{}",ids);

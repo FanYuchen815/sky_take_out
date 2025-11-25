@@ -19,4 +19,9 @@ public interface ShoppingCartService {
      * @return
      */
     List<ShoppingCart> get();
+
+    /**
+     * 清空购物车
+     */
+    void clean();
 }

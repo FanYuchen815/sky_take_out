@@ -114,4 +114,21 @@ public class ShoppingCartServiceImpl implements ShoppingCartService {
         List<ShoppingCart> shoppingCart_list = shoppingCartMapper.get(shoppingCart);
         return shoppingCart_list;
     }
+
+    /**
+     * 清空购物车
+     * @param
+     */
+    @Override
+    public void clean() {
+        Long currentId = BaseContext.getCurrentId();
+        ShoppingCart shoppingCart = new ShoppingCart();
+        shoppingCart.setUserId(currentId);
+        List<ShoppingCart> shoppingCart_list = shoppingCartMapper.get(shoppingCart);
+        for (ShoppingCart cart : shoppingCart_list) {
+            shoppingCartMapper.deleteById(cart.getId());
+        }
+
+
+    }
 }

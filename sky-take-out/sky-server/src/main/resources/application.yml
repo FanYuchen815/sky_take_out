@@ -41,10 +41,9 @@ sky:
     admin-ttl: 8640000000
     # 设置前端传递过来的令牌名称
     admin-token-name: token
-    user-secret-key: itcast
+    user-secret-key: itheima
     user-ttl: 8640000000
-    # todo:微信端传递过来的令牌名称
-    user-token-name:
+    user-token-name: authentication
 
   # 阿里云OSS配置
   oss:

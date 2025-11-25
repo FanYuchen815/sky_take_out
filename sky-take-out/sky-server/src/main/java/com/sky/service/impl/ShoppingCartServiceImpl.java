@@ -59,9 +59,9 @@ public class ShoppingCartServiceImpl implements ShoppingCartService {
             Integer number = cur_shoppingCart.getNumber() + 1;
             cur_shoppingCart.setNumber(number);
             //修改金额
-            BigDecimal amount = cur_shoppingCart.getAmount();
-            amount = amount.multiply(new BigDecimal(number));
-            cur_shoppingCart.setAmount(amount);
+//            BigDecimal amount = cur_shoppingCart.getAmount();
+//            amount = amount.multiply(new BigDecimal(number));
+//            cur_shoppingCart.setAmount(amount);
             //修改时间
             cur_shoppingCart.setCreateTime(LocalDateTime.now());
             shoppingCartMapper.update(cur_shoppingCart);
@@ -100,5 +100,18 @@ public class ShoppingCartServiceImpl implements ShoppingCartService {
                 shoppingCartMapper.insert(shoppingCart);
             }
         }
+    }
+    
+    /**
+     * 获取购物车列表
+     * @return
+     */
+    @Override
+    public List<ShoppingCart> get() {
+        ShoppingCart shoppingCart = new ShoppingCart();
+        Long currentId = BaseContext.getCurrentId();
+        shoppingCart.setUserId(currentId);
+        List<ShoppingCart> shoppingCart_list = shoppingCartMapper.get(shoppingCart);
+        return shoppingCart_list;
     }
 }

@@ -129,6 +129,35 @@ public class ShoppingCartServiceImpl implements ShoppingCartService {
             shoppingCartMapper.deleteById(cart.getId());
         }
 
+    }
+
+    /**
+     * 删除购物车数据
+     * @param shoppingCartDTO
+     */
+    @Override
+    public void sub(ShoppingCartDTO shoppingCartDTO) {
+        ShoppingCart shoppingCart = new ShoppingCart();
+        Long currentId = BaseContext.getCurrentId();
+        shoppingCart.setUserId(currentId);
+        BeanUtils.copyProperties(shoppingCartDTO,shoppingCart);
+
+        // 查询购物车数据
+        List<ShoppingCart> list= shoppingCartMapper.get(shoppingCart);
+        ShoppingCart cur_shoppingCart = list.get(0);
+
+        // 如果number > 1,则修改数量和时间
+        Integer number = cur_shoppingCart.getNumber();
+        if (number > 1) {
+            number = number - 1;
+            cur_shoppingCart.setNumber(number);
+            cur_shoppingCart.setCreateTime(LocalDateTime.now());
+            shoppingCartMapper.update(cur_shoppingCart);
+        }
+        else{
+            // 直接删除
+            shoppingCartMapper.deleteById(cur_shoppingCart.getId());
+        }
 
     }
 }

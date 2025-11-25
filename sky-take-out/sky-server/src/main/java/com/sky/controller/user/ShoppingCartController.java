@@ -54,6 +54,17 @@ public class ShoppingCartController {
         return Result.success();
     }
 
+    /**
+     * 删除购物车
+     * @return
+     */
+    @PostMapping("/sub")
+    public Result sub(@RequestBody ShoppingCartDTO shoppingCartDTO){
+        log.info("删除购物车：{}",shoppingCartDTO);
+        shoppingCartService.sub(shoppingCartDTO);
+        return Result.success();
+    }
+
 
 
 

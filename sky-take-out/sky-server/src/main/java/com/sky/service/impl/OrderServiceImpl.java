@@ -239,4 +239,31 @@ public class OrderServiceImpl implements OrderService {
         orderVO.setOrderDetailList(orderDetails);
         return orderVO;
     }
+
+    /**
+     * 取消订单
+     *
+     * @param id
+     */
+    @Override
+    public void cancel(Long id) {
+        // 查询当前订单状态
+        Orders order = ordersMapper.getById(id);
+
+        // 只有状态为“待接单/待派送”的订单才能取消
+        if (order.getStatus() > 2) {
+            throw new OrderBusinessException(MessageConstant.ORDER_STATUS_ERROR);
+        }
+
+        // 更新订单状态为“取消状态”
+        order.setCancelTime(LocalDateTime.now());
+        order.setStatus(Orders.CANCELLED);
+        order.setPayStatus(Orders.REFUND);
+        order.setCancelReason(MessageConstant.USER_CANCELED_ORDER);
+
+        ordersMapper.update(order);
+
+
+
+    }
 }

@@ -4,8 +4,8 @@
 <mapper namespace="com.sky.mapper.OrderDetailMapper">
 
     <insert id="insert">
-insert into sky_take_out.order_detail (order_id, dish_id, setmeal_id, dish_flavor, number, amount, image)
-values (#{orderId}, #{dishId}, #{setmealId}, #{dishFlavor}, #{number}, #{amount}, #{image})
+insert into sky_take_out.order_detail (name,order_id, dish_id, setmeal_id, dish_flavor, number, amount, image)
+values (#{name},#{orderId}, #{dishId}, #{setmealId}, #{dishFlavor}, #{number}, #{amount}, #{image})
 
     </insert>
 </mapper>

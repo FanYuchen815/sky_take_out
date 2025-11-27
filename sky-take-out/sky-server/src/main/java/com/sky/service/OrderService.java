@@ -31,4 +31,12 @@ public interface OrderService {
      * @param outTradeNo
      */
     void paySuccess(String outTradeNo);
+
+    /**
+     * 历史订单查询
+     * @param page
+     * @param pageSize
+     * @return
+     */
+    PageResult getHistoryOrders(Integer page, Integer pageSize, Integer status);
 }

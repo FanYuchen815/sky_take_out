@@ -262,8 +262,48 @@ public class OrderServiceImpl implements OrderService {
         order.setCancelReason(MessageConstant.USER_CANCELED_ORDER);
 
         ordersMapper.update(order);
+    }
+
+    /**
+     * 再来一单
+     *
+     * @param id
+     */
+    @Override
+    public void repeat(Long id) {
+        // 根据id查询订单信息
+        Orders orders = ordersMapper.getById(id);
 
 
+
+        //查询订单详情表
+        //Long new_id = orders.getId();
+        List<OrderDetail> orderDetailList = orderDetailMapper.listByOrderId(id);
+
+        //回显在购物车中
+        for (OrderDetail orderDetail : orderDetailList) {
+            ShoppingCart shoppingCart = new ShoppingCart();
+            shoppingCart.setName(orderDetail.getName());
+            shoppingCart.setUserId(BaseContext.getCurrentId());
+            shoppingCart.setDishId(orderDetail.getDishId());
+            shoppingCart.setSetmealId(orderDetail.getSetmealId());
+            shoppingCart.setDishFlavor(orderDetail.getDishFlavor());
+            shoppingCart.setNumber(orderDetail.getNumber());
+            shoppingCart.setAmount(orderDetail.getAmount());
+            shoppingCart.setImage(orderDetail.getImage());
+            shoppingCartMapper.insert(shoppingCart);
+        }
+
+
+        //向orders表中插入数据
+        ordersMapper.insert(orders);
+
+        //插入订单详情表
+        for (OrderDetail orderDetail : orderDetailList) {
+            orderDetail.setOrderId(orders.getId());
+            orderDetailMapper.insert(orderDetail);
+
+        }
 
     }
 }

@@ -96,6 +96,19 @@ public class OrderController {
         return Result.success();
     }
 
+    /**
+     * 再来一单
+     *
+     * @param id
+     * @return
+     */
+    @PostMapping("/repetition/{id}")
+    public Result repeat(@PathVariable Long id){
+        log.info("再来一单{}", id);
+        orderService.repeat(id);
+        return Result.success();
+    }
+
 
 
 }

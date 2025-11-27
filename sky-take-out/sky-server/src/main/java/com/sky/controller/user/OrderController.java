@@ -70,6 +70,19 @@ public class OrderController {
         return Result.success(pageResult);
     }
 
+    /**
+     * 订单详情
+     *
+     * @param id
+     * @return
+     */
+    @GetMapping("orderDetail/{id}")
+    public Result<OrderVO> getOrder(@PathVariable Long id){
+        log.info("订单详情查询{}", id);
+        OrderVO orderVO = orderService.getOrderById(id);
+        return Result.success(orderVO);
+    }
+
 
 
 }

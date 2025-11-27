@@ -6,6 +6,7 @@ import com.sky.entity.Category;
 import com.sky.result.PageResult;
 import com.sky.vo.OrderPaymentVO;
 import com.sky.vo.OrderSubmitVO;
+import com.sky.vo.OrderVO;
 
 import java.util.List;
 
@@ -39,4 +40,11 @@ public interface OrderService {
      * @return
      */
     PageResult getHistoryOrders(Integer page, Integer pageSize, Integer status);
+
+    /**
+     * 订单详情
+     * @param id
+     * @return
+     */
+    OrderVO getOrderById(Long id);
 }

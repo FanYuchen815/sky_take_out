@@ -22,6 +22,7 @@ import com.sky.vo.OrderVO;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.core.annotation.Order;
 import org.springframework.stereotype.Service;
 
 import java.math.BigDecimal;
@@ -221,5 +222,21 @@ public class OrderServiceImpl implements OrderService {
         }
         return new PageResult(orders.getTotal(), orderVO_list);
 
+    }
+
+    /**
+     * 订单详情
+     *
+     * @param id
+     * @return
+     */
+    @Override
+    public OrderVO getOrderById(Long id) {
+        Orders order =ordersMapper.getById(id);
+        OrderVO orderVO = new OrderVO();
+        BeanUtils.copyProperties(order, orderVO);
+        List<OrderDetail> orderDetails = orderDetailMapper.listByOrderId(id);
+        orderVO.setOrderDetailList(orderDetails);
+        return orderVO;
     }
 }

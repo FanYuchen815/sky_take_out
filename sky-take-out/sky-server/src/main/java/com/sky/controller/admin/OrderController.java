@@ -55,6 +55,18 @@ public class OrderController {
         return Result.success(orderVO);
     }
 
+    /**
+     * 接单
+     * @param
+     * @return
+     */
+    @PutMapping("/confirm")
+    public Result confirm(@RequestBody OrdersConfirmDTO ordersConfirmDTO){
+        log.info("接单：{}", ordersConfirmDTO);
+        orderService.confirm(ordersConfirmDTO);
+        return Result.success();
+    }
+
 
 
 

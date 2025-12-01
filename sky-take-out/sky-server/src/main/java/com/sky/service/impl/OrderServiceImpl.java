@@ -49,10 +49,9 @@ public class OrderServiceImpl implements OrderService {
     private OrderDetailMapper orderDetailMapper;
 
 
-
-
     /**
      * 用户下单
+     *
      * @param
      * @return
      */
@@ -69,10 +68,9 @@ public class OrderServiceImpl implements OrderService {
         Orders orders = new Orders();
         BeanUtils.copyProperties(ordersSubmitDTO, orders);
         List<ShoppingCart> shoppingCart_list = shoppingCartMapper.listByUserId(userId);
-        if (addressBook == null){
+        if (addressBook == null) {
             throw new AddressBookBusinessException(MessageConstant.ADDRESS_BOOK_IS_NULL);
-        }
-        else if (shoppingCart_list == null || shoppingCart_list.isEmpty()) {
+        } else if (shoppingCart_list == null || shoppingCart_list.isEmpty()) {
             throw new AddressBookBusinessException(MessageConstant.SHOPPING_CART_IS_NULL);
         }
 
@@ -231,7 +229,7 @@ public class OrderServiceImpl implements OrderService {
      */
     @Override
     public OrderVO getOrderById(Long id) {
-        Orders order =ordersMapper.getById(id);
+        Orders order = ordersMapper.getById(id);
         OrderVO orderVO = new OrderVO();
         BeanUtils.copyProperties(order, orderVO);
         List<OrderDetail> orderDetails = orderDetailMapper.listByOrderId(id);
@@ -272,7 +270,6 @@ public class OrderServiceImpl implements OrderService {
     public void repeat(Long id) {
         // 根据id查询订单信息
         Orders orders = ordersMapper.getById(id);
-
 
 
         //查询订单详情表
@@ -335,7 +332,6 @@ public class OrderServiceImpl implements OrderService {
         return new PageResult(page.getTotal(), orderSearchVOList);
 
 
-
     }
 
     /**
@@ -357,4 +353,5 @@ public class OrderServiceImpl implements OrderService {
         return orderStatisticsVO;
 
     }
+
 }

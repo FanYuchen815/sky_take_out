@@ -59,4 +59,11 @@ public interface OrderService {
      * @param id
      */
     void repeat(Long id);
+
+    /**
+     * 条件搜索订单
+     * @param ordersPageQuery
+     * @return
+     */
+    PageResult conditionSearch(OrdersPageQueryDTO ordersPageQuery);
 }

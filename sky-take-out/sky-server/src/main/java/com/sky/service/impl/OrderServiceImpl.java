@@ -306,4 +306,18 @@ public class OrderServiceImpl implements OrderService {
         }
 
     }
+
+    /**
+     * 条件搜索订单
+     *
+     * @param ordersPageQuery
+     * @return
+     */
+    @Override
+    public PageResult conditionSearch(OrdersPageQueryDTO ordersPageQuery) {
+        PageHelper.startPage(ordersPageQuery.getPage(), ordersPageQuery.getPageSize());
+        Page<Orders> page = ordersMapper.pageQuery(ordersPageQuery);
+        return new PageResult(page.getTotal(), page.getResult());
+
+    }
 }

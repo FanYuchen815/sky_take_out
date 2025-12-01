@@ -69,4 +69,24 @@
             id = #{id}
         </where>
     </select>
+    <select id="pageQuery" resultType="com.sky.entity.Orders">
+        select orders.* from orders
+        <where>
+            <if test="number">
+                and number like concat('%',#{number},'%')
+            </if>
+            <if test="phone">
+                and phone like concat('%',#{phone},'%')
+             </if>
+            <if test="status">
+                and status = #{status}
+            </if>
+            <if test="beginTime">
+                and order_time &gt;= #{beginTime}
+            </if>
+            <if test="endTime">
+                and order_time &lt;= #{endTime}
+            </if>
+        </where>
+    </select>
 </mapper>

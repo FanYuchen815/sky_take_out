@@ -16,9 +16,7 @@ import com.sky.exception.OrderBusinessException;
 import com.sky.mapper.*;
 import com.sky.result.PageResult;
 import com.sky.service.OrderService;
-import com.sky.vo.OrderPaymentVO;
-import com.sky.vo.OrderSubmitVO;
-import com.sky.vo.OrderVO;
+import com.sky.vo.*;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -30,6 +28,7 @@ import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
+import static com.sky.entity.Orders.*;
 
 
 @Service
@@ -158,7 +157,7 @@ public class OrderServiceImpl implements OrderService {
 
         //为替代微信支付成功后的数据库订单状态更新，多定义一个方法进行修改
         Integer OrderPaidStatus = Orders.PAID; //支付状态，已支付
-        Integer OrderStatus = Orders.TO_BE_CONFIRMED;  //订单状态，待接单
+        Integer OrderStatus = TO_BE_CONFIRMED;  //订单状态，待接单
 
         //发现没有将支付时间 check_out属性赋值，所以在这里更新
         LocalDateTime check_out_time = LocalDateTime.now();
@@ -185,7 +184,7 @@ public class OrderServiceImpl implements OrderService {
         // 根据订单id更新订单的状态、支付方式、支付状态、结账时间
         Orders orders = Orders.builder()
                 .id(ordersDB.getId())
-                .status(Orders.TO_BE_CONFIRMED)
+                .status(TO_BE_CONFIRMED)
                 .payStatus(Orders.PAID)
                 .checkoutTime(LocalDateTime.now())
                 .build();
@@ -317,7 +316,45 @@ public class OrderServiceImpl implements OrderService {
     public PageResult conditionSearch(OrdersPageQueryDTO ordersPageQuery) {
         PageHelper.startPage(ordersPageQuery.getPage(), ordersPageQuery.getPageSize());
         Page<Orders> page = ordersMapper.pageQuery(ordersPageQuery);
-        return new PageResult(page.getTotal(), page.getResult());
+        //部分还需要返回菜品信息，定义OrderSearchVO返回
+        List<Orders> orderList = page.getResult();
+        ArrayList<OrderSearchVO> orderSearchVOList = new ArrayList<>();
+        for (Orders order : orderList) {
+            OrderSearchVO orderSearchVO = new OrderSearchVO();
+            BeanUtils.copyProperties(order, orderSearchVO);
+            Long orderId = order.getId();
+            List<OrderDetail> orderDetailList = orderDetailMapper.listByOrderId(orderId);
+            String current_order_dish = "";
+            for (OrderDetail orderDetail : orderDetailList) {
+                current_order_dish += orderDetail.getName() + "*" + orderDetail.getNumber() + ";";
+                orderSearchVO.setOrderDishes(current_order_dish);
+
+            }
+            orderSearchVOList.add(orderSearchVO);
+        }
+        return new PageResult(page.getTotal(), orderSearchVOList);
+
+
+
+    }
+
+    /**
+     * 各个状态的订单数量统计
+     *
+     * @return
+     */
+    @Override
+    public OrderStatisticsVO statistics() {
+        //分别查询后封装
+        Integer to_be_confirmed = ordersMapper.statistics(TO_BE_CONFIRMED);
+        Integer confirmed = ordersMapper.statistics(CONFIRMED);
+        Integer delivery_in_progress = ordersMapper.statistics(DELIVERY_IN_PROGRESS);
+
+        OrderStatisticsVO orderStatisticsVO = new OrderStatisticsVO();
+        orderStatisticsVO.setToBeConfirmed(to_be_confirmed);
+        orderStatisticsVO.setConfirmed(confirmed);
+        orderStatisticsVO.setDeliveryInProgress(delivery_in_progress);
+        return orderStatisticsVO;
 
     }
 }

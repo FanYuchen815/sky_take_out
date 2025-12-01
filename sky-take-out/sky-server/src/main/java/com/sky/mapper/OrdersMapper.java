@@ -9,6 +9,7 @@ import org.apache.ibatis.annotations.Select;
 import org.apache.ibatis.annotations.Update;
 
 import java.time.LocalDateTime;
+import java.util.List;
 
 @Mapper
 public interface OrdersMapper {
@@ -62,4 +63,11 @@ public interface OrdersMapper {
      * @return
      */
     Page<Orders> pageQuery(OrdersPageQueryDTO ordersPageQuery);
+
+    /**
+     * 各个状态的订单数量统计
+     * @return
+     */
+    @Select("select count(0) from orders where status=#{status}")
+    Integer statistics(Integer status);
 }

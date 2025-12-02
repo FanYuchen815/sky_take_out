@@ -387,4 +387,27 @@ public class OrderServiceImpl implements OrderService {
         ordersMapper.update(order);
 
     }
+
+    /**
+     * 订单取消
+     *
+     * @param ordersCancelDTO
+     */
+    @Override
+    public void cancelOrder(OrdersCancelDTO ordersCancelDTO) {
+        Long id = ordersCancelDTO.getId();
+        Orders order = ordersMapper.getById(id);
+        if (order == null) {
+            throw new OrderBusinessException(MessageConstant.ORDER_NOT_FOUND);
+        }
+        if (!Objects.equals(order.getStatus(), CONFIRMED)) {
+            throw new OrderBusinessException(MessageConstant.ORDER_STATUS_ERROR);
+        }
+        order.setCancelReason(ordersCancelDTO.getCancelReason());
+        order.setCancelTime(LocalDateTime.now());
+        order.setStatus(Orders.CANCELLED);
+        ordersMapper.update(order);
+
+
+    }
 }

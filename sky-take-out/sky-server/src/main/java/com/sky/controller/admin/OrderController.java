@@ -79,6 +79,18 @@ public class OrderController {
         return Result.success();
     }
 
+    /**
+     * 取消订单
+     * @param ordersCancelDTO
+     * @return
+     */
+    @PutMapping("/cancel")
+    public Result cancel(@RequestBody OrdersCancelDTO ordersCancelDTO) throws Exception{
+        log.info("订单取消：{}", ordersCancelDTO);
+        orderService.cancelOrder(ordersCancelDTO);
+        return Result.success();
+    }
+
 
 
 

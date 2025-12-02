@@ -18,5 +18,7 @@ sky:
   wechat:
     appid: wxc67d7b6821ab93c4
     secret: c53d32a2465624ca26109106073bc532
+  baidu:
+      ak: pFAssJIvdluQtSaMHgf9R7sltArmwnMw
 
 

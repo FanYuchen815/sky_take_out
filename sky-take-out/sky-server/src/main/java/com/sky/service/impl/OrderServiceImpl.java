@@ -426,4 +426,24 @@ public class OrderServiceImpl implements OrderService {
         ordersMapper.update(order);
 
     }
+
+    /**
+     * 完成订单
+     *
+     * @param id
+     */
+    @Override
+    public void complete(Long id) {
+        //只有派送中的订单才可被完成
+        Orders order = ordersMapper.getById(id);
+        if (!Objects.equals(order.getStatus(), DELIVERY_IN_PROGRESS)) {
+            throw new OrderBusinessException(MessageConstant.ORDER_STATUS_ERROR);
+        }
+
+        order.setStatus(COMPLETED);
+        order.setDeliveryTime(LocalDateTime.now());
+        ordersMapper.update(order);
+
+    }
+
 }

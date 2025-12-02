@@ -104,6 +104,18 @@ public class OrderController {
 
     }
 
+    /**
+     * 完成订单
+     * @param id
+     * @return
+     */
+    @PutMapping("/complete/{id}")
+    public Result complete(@PathVariable Long id){
+        log.info("订单完成：{}", id);
+        orderService.complete(id);
+        return Result.success();
+    }
+
 
 
 }

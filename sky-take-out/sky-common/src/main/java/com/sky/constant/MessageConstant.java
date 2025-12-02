@@ -27,4 +27,5 @@ public class MessageConstant {
     public static final String ORDER_NOT_FOUND = "订单不存在";
     public static final String USER_CANCELED_ORDER = "用户取消订单";
 
+    public static final String REJECTED = "商家已拒单";
 }

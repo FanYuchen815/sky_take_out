@@ -24,6 +24,7 @@ import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 
 import static com.sky.entity.Orders.*;
 
@@ -362,6 +363,28 @@ public class OrderServiceImpl implements OrderService {
         Integer status = CONFIRMED;
         order.setStatus(status);
         ordersMapper.updateStatus(status, Orders.PAID, LocalDateTime.now(), order.getNumber());
+
+    }
+
+    /**
+     * 拒单
+     *
+     * @param ordersRejectionDTO
+     */
+    @Override
+    public void reject(OrdersRejectionDTO ordersRejectionDTO) {
+        Orders order = ordersMapper.getById(ordersRejectionDTO.getId());
+        //只有待接单状态的订单才可被拒单
+        if (!Objects.equals(order.getStatus(), TO_BE_CONFIRMED)) {
+            throw new OrderBusinessException(MessageConstant.ORDER_STATUS_ERROR);
+        }
+
+        order.setRejectionReason(ordersRejectionDTO.getRejectionReason());
+        order.setCancelTime(LocalDateTime.now());
+        order.setCancelReason(ordersRejectionDTO.getRejectionReason());
+        order.setStatus(Orders.CANCELLED);
+
+        ordersMapper.update(order);
 
     }
 }

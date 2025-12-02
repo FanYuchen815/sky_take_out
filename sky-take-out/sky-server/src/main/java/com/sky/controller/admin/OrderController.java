@@ -67,6 +67,18 @@ public class OrderController {
         return Result.success();
     }
 
+    /**
+     * 拒单
+     * @param ordersRejectionDTO
+     * @return
+     */
+    @PutMapping("/rejection")
+    public Result rejection(@RequestBody OrdersRejectionDTO ordersRejectionDTO) throws Exception{
+        log.info("订单拒绝：{}", ordersRejectionDTO);
+        orderService.reject(ordersRejectionDTO);
+        return Result.success();
+    }
+
 
 
 

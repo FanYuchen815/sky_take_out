@@ -407,7 +407,23 @@ public class OrderServiceImpl implements OrderService {
         order.setCancelTime(LocalDateTime.now());
         order.setStatus(Orders.CANCELLED);
         ordersMapper.update(order);
+    }
 
+    /**
+     * 订单派送
+     *
+     * @param id
+     */
+    @Override
+    public void delivery(Long id) {
+        //只有待派送状态的订单才可被派送
+        Orders order = ordersMapper.getById(id);
+        if (!Objects.equals(order.getStatus(), CONFIRMED)) {
+            throw new OrderBusinessException(MessageConstant.ORDER_STATUS_ERROR);
+        }
+
+        order.setStatus(DELIVERY_IN_PROGRESS);
+        ordersMapper.update(order);
 
     }
 }

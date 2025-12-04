@@ -70,4 +70,10 @@ public interface OrdersMapper {
      */
     @Select("select count(0) from orders where status=#{status}")
     Integer statistics(Integer status);
+
+
+    List<Orders> getOutOfTimeOrders(LocalDateTime time, Integer status);
+
+    @Select("select * from orders where status = #{status}")
+    List<Orders> getDeliveryInProcessOrders(Integer deliveryInProgress);
 }

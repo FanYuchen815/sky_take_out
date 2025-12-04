@@ -89,4 +89,11 @@
             </if>
         </where>
     </select>
+    <select id="getOutOfTimeOrders" resultType="com.sky.entity.Orders">
+        select * from orders
+        <where>
+            order_time &lt; #{time}
+            and status = #{status}
+        </where>
+    </select>
 </mapper>

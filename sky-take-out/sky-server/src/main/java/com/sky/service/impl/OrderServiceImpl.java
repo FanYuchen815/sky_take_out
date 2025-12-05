@@ -544,5 +544,21 @@ public class OrderServiceImpl implements OrderService {
         }
     }
 
+    /**
+     * 订单催单
+     * @param id
+     */
+    @Override
+    public void remind(Long id) {
+        Orders orders = ordersMapper.getById(id);
 
+        Map map = new HashMap<>();
+        map.put("type",2);
+        map.put("orderId",id);
+        map.put("content","订单号："+orders.getNumber());
+        String json = JSON.toJSONString(map);
+
+        webSocketServer.sendToAllClient(json);
+
+    }
 }

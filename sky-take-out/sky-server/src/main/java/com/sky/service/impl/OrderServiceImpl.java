@@ -17,6 +17,7 @@ import com.sky.result.PageResult;
 import com.sky.service.OrderService;
 import com.sky.utils.HttpClientUtil;
 import com.sky.vo.*;
+import com.sky.webSocket.WebSocketServer;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -47,6 +48,9 @@ public class OrderServiceImpl implements OrderService {
 
     @Autowired
     private OrderDetailMapper orderDetailMapper;
+
+    @Autowired
+    private WebSocketServer webSocketServer;
 
     @Value("${sky.shop.address}")
     private String shopAddress;
@@ -172,6 +176,18 @@ public class OrderServiceImpl implements OrderService {
         log.info("调用updateStatus，用于替换微信支付更新数据库状态的问题");
         ordersMapper.updateStatus(OrderStatus, OrderPaidStatus, check_out_time, orderNumber);
 
+        //查询订单id
+        Orders orderByNumber = ordersMapper.getOrderByNumber(orderNumber);
+        Long orderId = orderByNumber.getId();
+
+        log.info("调用sendToAllClient，用于发送消息给客户端");
+        Map map = new HashMap<>();
+        map.put("type", 1);
+        map.put("orderId", orderId);
+        map.put("content", "订单号"+orderNumber);
+        String json = JSONArray.toJSONString(map);
+        webSocketServer.sendToAllClient(json);
+
         return vo;
     }
 
@@ -194,6 +210,16 @@ public class OrderServiceImpl implements OrderService {
                 .build();
 
         ordersMapper.update(orders);
+
+        //通过websocket推送消息给客户端,传参是一个包含选项（1是来单提醒，2是用户催单）、orderId、订单号的Json
+        Map map = new HashMap<>();
+        map.put("type", 1);
+        map.put("orderId", ordersDB.getId());
+        map.put("content", "订单号"+outTradeNo);
+
+        String json = JSONArray.toJSONString(map);
+        webSocketServer.sendToAllClient(json);
+
     }
 
     /**

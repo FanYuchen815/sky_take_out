@@ -76,4 +76,7 @@ public interface OrdersMapper {
 
     @Select("select * from orders where status = #{status}")
     List<Orders> getDeliveryInProcessOrders(Integer deliveryInProgress);
+
+    @Select("select * from orders where number = #{orderNumber}")
+    Orders getOrderByNumber(String orderNumber);
 }

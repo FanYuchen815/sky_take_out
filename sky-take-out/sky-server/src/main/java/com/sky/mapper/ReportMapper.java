@@ -36,4 +36,23 @@ public interface ReportMapper {
      */
     @Select("select count(id) from user where create_time between #{startOfDay} and #{endOfDay}")
     Integer getNewUser(LocalDateTime startOfDay, LocalDateTime endOfDay);
+
+    /**
+     * 统计订单数量
+     * @param startOfDay
+     * @param endOfDay
+     * @return
+     */
+    @Select("select count(id) from orders where order_time between #{startOfDay} and #{endOfDay}")
+    Integer getTotalOrderCount(LocalDateTime startOfDay, LocalDateTime endOfDay);
+
+    /**
+     * 统计有效订单数量
+     * @param startOfDay
+     * @param endOfDay
+     * @param status
+     * @return
+     */
+    @Select("select count(id) from orders where order_time between #{startOfDay} and #{endOfDay} and status = #{status}")
+    Integer getValidOrderCount(LocalDateTime startOfDay, LocalDateTime endOfDay, int status);
 }

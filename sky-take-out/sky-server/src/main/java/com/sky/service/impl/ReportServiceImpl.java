@@ -5,6 +5,7 @@ import com.sky.dto.DataOverViewQueryDTO;
 import com.sky.entity.Orders;
 import com.sky.mapper.ReportMapper;
 import com.sky.service.ReportService;
+import com.sky.vo.OrderReportVO;
 import com.sky.vo.TurnoverReportVO;
 import com.sky.vo.UserReportVO;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -76,6 +77,48 @@ public class ReportServiceImpl implements ReportService {
         String totalUserList = String.join(",", total_user_list);
         String newUserList = String.join(",", new_user_list);
         return new UserReportVO(dateList, totalUserList, newUserList);
+
+    }
+
+    /**
+     * 订单统计
+     * @param
+     * @return
+     */
+    @Override
+    public OrderReportVO orderStatistics(LocalDate begin, LocalDate end) {
+        int totalOrderCount = 0;
+        int validOrderCount = 0;
+        List<String> date_list = new ArrayList<>();
+        ArrayList<String> order_count_list = new ArrayList<>();
+        ArrayList<String> valid_order_count_list = new ArrayList<>();
+        LocalDate currentDate = begin;
+        int status = Orders.COMPLETED;
+        while (!currentDate.isAfter(end)) {
+            LocalDateTime startOfDay = currentDate.atStartOfDay();
+            LocalDateTime endOfDay = currentDate.plusDays(1).atStartOfDay();
+            Integer total_order_count = reportMapper.getTotalOrderCount(startOfDay, endOfDay);
+            Integer valid_order_count =reportMapper.getValidOrderCount(startOfDay, endOfDay,status);
+            order_count_list.add(total_order_count.toString());
+            valid_order_count_list.add(valid_order_count.toString());
+            totalOrderCount += total_order_count;
+            validOrderCount += valid_order_count;
+            date_list.add(currentDate.toString());
+            currentDate = currentDate.plusDays(1);
+        }
+        String dateList = String.join(",", date_list);
+        double orderCompletionRate = (double) validOrderCount / totalOrderCount;
+        String orderCountList = String.join(",", order_count_list);
+        String validOrderCountList = String.join(",", valid_order_count_list);
+
+        return OrderReportVO.builder()
+                .dateList(dateList)
+                .orderCountList(orderCountList)
+                .validOrderCountList(validOrderCountList)
+                .totalOrderCount(totalOrderCount)
+                .validOrderCount(validOrderCount)
+                .orderCompletionRate(orderCompletionRate)
+                .build();
 
     }
 }

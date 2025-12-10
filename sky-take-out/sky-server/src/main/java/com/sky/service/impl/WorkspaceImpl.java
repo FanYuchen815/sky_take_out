@@ -8,6 +8,7 @@ import com.sky.service.SetmealService;
 import com.sky.service.WorkspaceService;
 import com.sky.vo.BusinessDataVO;
 import com.sky.vo.DishOverViewVO;
+import com.sky.vo.OrderOverViewVO;
 import com.sky.vo.SetmealOverViewVO;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -20,6 +21,7 @@ import java.time.LocalDateTime;
 public class WorkspaceImpl implements WorkspaceService {
     @Autowired
     private WorkspaceMapper workspaceMapper;
+
 
 
     @Override
@@ -89,6 +91,29 @@ public class WorkspaceImpl implements WorkspaceService {
         return DishOverViewVO.builder()
                 .sold(cnt_enabled)
                 .discontinued(cnt_disabled)
+                .build();
+
+    }
+
+    @Override
+    public OrderOverViewVO overviewOrders() {
+
+        LocalDate today = LocalDate.now();
+        LocalDateTime begin = today.atStartOfDay();
+        LocalDateTime end = LocalDateTime.now();
+
+        Integer allOrders = workspaceMapper.getTotalOrderCount(begin, end);
+        Integer cancelledOrders = workspaceMapper.getValidOrderCount(begin, end, Orders.CANCELLED);
+        Integer completedOrders = workspaceMapper.getValidOrderCount(begin, end, Orders.COMPLETED);
+        Integer deliveredOrders = workspaceMapper.getValidOrderCount(begin, end, Orders.DELIVERY_IN_PROGRESS);
+        Integer waitingOrders = workspaceMapper.getValidOrderCount(begin, end, Orders.TO_BE_CONFIRMED);
+
+        return OrderOverViewVO.builder()
+                .allOrders(allOrders)
+                .cancelledOrders(cancelledOrders)
+                .completedOrders(completedOrders)
+                .deliveredOrders(deliveredOrders)
+                .waitingOrders(waitingOrders)
                 .build();
 
     }

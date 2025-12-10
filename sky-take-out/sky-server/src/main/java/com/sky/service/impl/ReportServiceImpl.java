@@ -2,10 +2,13 @@ package com.sky.service.impl;
 
 
 import com.sky.dto.DataOverViewQueryDTO;
+import com.sky.dto.GoodsSalesDTO;
 import com.sky.entity.Orders;
 import com.sky.mapper.ReportMapper;
+import com.sky.result.Result;
 import com.sky.service.ReportService;
 import com.sky.vo.OrderReportVO;
+import com.sky.vo.SalesTop10ReportVO;
 import com.sky.vo.TurnoverReportVO;
 import com.sky.vo.UserReportVO;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -120,5 +123,25 @@ public class ReportServiceImpl implements ReportService {
                 .orderCompletionRate(orderCompletionRate)
                 .build();
 
+    }
+
+    /**
+     * 销量排名
+     * @param
+     * @return
+     */
+    @Override
+    public SalesTop10ReportVO salesTop10(LocalDate begin, LocalDate end) {
+        List<GoodsSalesDTO> salesTop10 = reportMapper.salesTop10(begin, end);
+        ArrayList<String> name_list = new ArrayList<>();
+        ArrayList<String> number_list = new ArrayList<>();
+
+        for (GoodsSalesDTO salesDTO : salesTop10) {
+            name_list.add(salesDTO.getName());
+            number_list.add(String.valueOf(salesDTO.getNumber()));
+        }
+        String nameList = String.join(",", name_list);
+        String numberList = String.join(",", number_list);
+        return new SalesTop10ReportVO(nameList, numberList);
     }
 }

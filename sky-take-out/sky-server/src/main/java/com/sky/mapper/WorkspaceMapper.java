@@ -61,4 +61,12 @@ public interface WorkspaceMapper {
      */
     @Select("select count(id) from setmeal where status = #{status}")
     Integer overviewSetmeals(Integer disabled);
+
+    /**
+     * 菜品总览
+     * @param disabled
+     * @return
+     */
+    @Select("select count(id) from dish where status = #{status}")
+    Integer overviewDishes(Integer disabled);
 }

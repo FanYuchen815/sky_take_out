@@ -7,6 +7,7 @@ import com.sky.service.ReportService;
 import com.sky.service.SetmealService;
 import com.sky.service.WorkspaceService;
 import com.sky.vo.BusinessDataVO;
+import com.sky.vo.DishOverViewVO;
 import com.sky.vo.SetmealOverViewVO;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -73,5 +74,22 @@ public class WorkspaceImpl implements WorkspaceService {
                 .sold(cnt_enabled)
                 .discontinued(cnt_disabled)
                 .build();
+    }
+
+    /**
+     * 菜品总览
+     * @return
+     */
+    @Override
+    public DishOverViewVO overviewDishes() {
+        Integer enabled = 1;
+        Integer disabled = 0;
+        Integer cnt_enabled = workspaceMapper.overviewDishes(enabled);
+        Integer cnt_disabled = workspaceMapper.overviewDishes(disabled);
+        return DishOverViewVO.builder()
+                .sold(cnt_enabled)
+                .discontinued(cnt_disabled)
+                .build();
+
     }
 }

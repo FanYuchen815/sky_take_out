@@ -1,0 +1,63 @@
+package com.sky.service.impl;
+
+
+import com.sky.entity.Orders;
+import com.sky.mapper.WorkspaceMapper;
+import com.sky.service.ReportService;
+import com.sky.service.WorkspaceService;
+import com.sky.vo.BusinessDataVO;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+
+
+@Service
+public class WorkspaceImpl implements WorkspaceService {
+    @Autowired
+    private WorkspaceMapper workspaceMapper;
+    @Autowired
+    private ReportService reportService;
+
+    @Override
+    public BusinessDataVO getBusinessData() {
+
+        LocalDate today = LocalDate.now();
+        LocalDateTime begin = today.atStartOfDay();
+        LocalDateTime end = LocalDateTime.now();
+        Integer status = Orders.COMPLETED;
+        //查询新增用户数
+        Integer newUsers = workspaceMapper.getNewUsers(begin,end);
+        //查询总订单数
+        Integer totalOrderCount = workspaceMapper.getTotalOrderCount(begin,end);
+        //查询有效订单数
+        Integer validOrderCount = workspaceMapper.getValidOrderCount(begin,end,status);
+        //查询总营业额
+        Double totalTurnover = workspaceMapper.getAmountOfDay(begin,end,status);
+        if (totalTurnover == null) {
+            totalTurnover = 0.0;
+        }
+
+        //计算订单完成率
+        double orderCompletionRate = 0.0;
+        if (totalOrderCount != 0) {
+            orderCompletionRate = (double) (validOrderCount / totalOrderCount);
+        }
+
+
+
+
+        //计算平均客单价
+        double avgOrderPrice = 0.0;
+        if (validOrderCount != 0) {
+            avgOrderPrice = (double) (totalTurnover / validOrderCount);
+        }
+
+        return BusinessDataVO.builder().newUsers(newUsers)
+                .validOrderCount(validOrderCount)
+                .orderCompletionRate(orderCompletionRate)
+                .unitPrice(avgOrderPrice)
+                .turnover(totalTurnover).build();
+    }
+}

@@ -6,6 +6,7 @@ import com.sky.result.Result;
 import com.sky.service.ReportService;
 import com.sky.service.WorkspaceService;
 import com.sky.vo.BusinessDataVO;
+import com.sky.vo.SetmealOverViewVO;
 import lombok.extern.slf4j.Slf4j;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -35,6 +36,17 @@ public class WorkspaceController {
         log.info("查询今日运营数据");
         BusinessDataVO businessDataVO = workspaceService.getBusinessData();
         return Result.success(businessDataVO);
+    }
+
+    /**
+     * 查询套餐总览
+     * @return
+     */
+    @GetMapping("/overviewSetmeals")
+    public Result<SetmealOverViewVO> overviewSetmeals(){
+        log.info("查询套餐总览");
+        SetmealOverViewVO setmealOverViewVO = workspaceService.overviewSetmeals();
+        return Result.success(setmealOverViewVO);
     }
 
 

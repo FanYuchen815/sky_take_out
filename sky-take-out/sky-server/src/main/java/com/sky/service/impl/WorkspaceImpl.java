@@ -4,8 +4,10 @@ package com.sky.service.impl;
 import com.sky.entity.Orders;
 import com.sky.mapper.WorkspaceMapper;
 import com.sky.service.ReportService;
+import com.sky.service.SetmealService;
 import com.sky.service.WorkspaceService;
 import com.sky.vo.BusinessDataVO;
+import com.sky.vo.SetmealOverViewVO;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -17,8 +19,7 @@ import java.time.LocalDateTime;
 public class WorkspaceImpl implements WorkspaceService {
     @Autowired
     private WorkspaceMapper workspaceMapper;
-    @Autowired
-    private ReportService reportService;
+
 
     @Override
     public BusinessDataVO getBusinessData() {
@@ -45,9 +46,6 @@ public class WorkspaceImpl implements WorkspaceService {
             orderCompletionRate = (double) (validOrderCount / totalOrderCount);
         }
 
-
-
-
         //计算平均客单价
         double avgOrderPrice = 0.0;
         if (validOrderCount != 0) {
@@ -59,5 +57,21 @@ public class WorkspaceImpl implements WorkspaceService {
                 .orderCompletionRate(orderCompletionRate)
                 .unitPrice(avgOrderPrice)
                 .turnover(totalTurnover).build();
+    }
+
+    /**
+     * 套餐总览
+     * @return
+     */
+    @Override
+    public SetmealOverViewVO overviewSetmeals() {
+        Integer enabled = 1;
+        Integer disabled = 0;
+        Integer cnt_enabled = workspaceMapper.overviewSetmeals(enabled);
+        Integer cnt_disabled = workspaceMapper.overviewSetmeals(disabled);
+        return SetmealOverViewVO.builder()
+                .sold(cnt_enabled)
+                .discontinued(cnt_disabled)
+                .build();
     }
 }

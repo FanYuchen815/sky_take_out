@@ -53,4 +53,12 @@ public interface WorkspaceMapper {
      */
     @Select("select sum(amount) from orders where order_time between #{begin} and #{end} and status = #{status}")
     Double getAmountOfDay(LocalDateTime begin, LocalDateTime end, Integer status);
+
+    /**
+     * 套餐总览
+     * @param disabled
+     * @return
+     */
+    @Select("select count(id) from setmeal where status = #{status}")
+    Integer overviewSetmeals(Integer disabled);
 }

@@ -13,6 +13,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.web.bind.annotation.*;
 
+import java.io.IOException;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 
@@ -76,6 +77,17 @@ public class ReportController {
         log.info("销量排名统计：{} to {}",begin,end);
         SalesTop10ReportVO salesTop10ReportVO = reportService.salesTop10(begin,end);
         return Result.success(salesTop10ReportVO);
+    }
+
+    /**
+     * 导出Excel报表
+     * @return
+     */
+    @GetMapping("/export")
+    public Result export() throws IOException {
+        reportService.export();
+        log.info("导出excel报表成功");
+        return Result.success();
     }
 
 

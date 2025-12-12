@@ -7,6 +7,8 @@ import com.sky.vo.SalesTop10ReportVO;
 import com.sky.vo.TurnoverReportVO;
 import com.sky.vo.UserReportVO;
 
+import java.io.FileNotFoundException;
+import java.io.IOException;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 
@@ -39,4 +41,9 @@ public interface ReportService {
      * @return
      */
     SalesTop10ReportVO salesTop10(LocalDate begin, LocalDate end);
+
+    /**
+     * 数据导出
+     */
+    void export() throws IOException;
 }
